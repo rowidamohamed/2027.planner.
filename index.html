@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7567d9"><link rel="manifest" href="manifest.json">
+<title>2027 Planner</title>
+<style>
+:root{--bg:#f5f4fb;--panel:#fff;--text:#29263d;--muted:#89869d;--accent:#7567d9;--soft:#eeecff;--line:#eae8f1;--danger:#d85b73;--shadow:0 12px 34px #32265a0c}
+[data-theme="dark"]{--bg:#171624;--panel:#222132;--text:#f2f0fb;--muted:#aaa6bd;--accent:#a99cff;--soft:#38334f;--line:#39364b;--danger:#ff8298;--shadow:0 12px 34px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif;transition:background .2s,color .2s}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0}.app{max-width:1500px;margin:auto;padding:22px;display:grid;grid-template-columns:238px minmax(0,1fr);gap:20px;min-height:100vh}
+.sidebar,.panel,.topbar{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.sidebar{height:calc(100vh - 44px);position:sticky;top:22px;padding:20px;display:flex;flex-direction:column;gap:20px}.brand{font-size:21px;font-weight:850;letter-spacing:-.8px}.brand b{color:var(--accent)}.muted,.small{color:var(--muted)}.small{font-size:12px}.nav{display:grid;gap:6px}.nav button{background:transparent;color:var(--muted);padding:11px 12px;text-align:left;border-radius:11px}.nav button.active,.nav button:hover{background:var(--soft);color:var(--accent);font-weight:700}.side-bottom{margin-top:auto;display:grid;gap:10px}.main{min-width:0}.topbar{padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}h1{font-size:24px;margin:0;letter-spacing:-.7px}h2{font-size:16px;margin:0 0 13px}.sub{color:var(--muted);margin-top:3px}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{background:var(--accent);color:white;padding:9px 13px;border-radius:10px;font-weight:650}.btn.soft{background:var(--soft);color:var(--accent)}.btn.outline{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn.danger{background:var(--danger);color:white}.icon-btn{width:38px;height:38px;border-radius:11px;background:var(--soft);color:var(--accent);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{padding:18px;min-width:0}.span2{grid-column:1/-1}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}.stat strong{font-size:23px;display:block}.stat span{font-size:12px;color:var(--muted)}input,textarea,select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:130px}.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.formrow{display:flex;gap:8px;margin-bottom:12px}.formrow input{flex:1}.list{display:grid;gap:8px}.item{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--line);border-radius:11px}.item input[type=checkbox]{width:auto;accent-color:var(--accent)}.item .name{flex:1;overflow-wrap:anywhere}.done .name{text-decoration:line-through;color:var(--muted)}.del{background:transparent;color:var(--muted);font-size:19px;padding:0 5px}.del:hover{color:var(--danger)}.empty{padding:16px;text-align:center;color:var(--muted)}.datebar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}.progress{height:8px;background:var(--soft);border-radius:20px;overflow:hidden}.progress>div{height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .2s}.glasses{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.glass{width:34px;height:40px;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:8px 8px 11px 11px}.glass.fill{background:var(--accent);color:white}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.weekday{text-align:center;color:var(--muted);font-size:12px;padding:6px}.calday{background:var(--bg);border:1px solid transparent;border-radius:10px;min-height:65px;text-align:left;padding:7px}.calday:hover{border-color:var(--accent)}.calday.selected{background:var(--accent);color:white}.calday .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);display:block;margin-top:6px}.calday.selected .dot{background:white}.calday.muted{opacity:.3}.tag{font-size:11px;padding:3px 7px;border-radius:20px;background:var(--soft);color:var(--accent)}.habit-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.habit-cell{aspect-ratio:1;border-radius:7px;background:var(--bg);border:1px solid var(--line);font-size:11px;color:var(--muted)}.habit-cell.on{background:var(--accent);color:white;border-color:var(--accent)}.timer{font-size:54px;font-weight:800;text-align:center;letter-spacing:-2px;padding:18px}.timer-controls{justify-content:center}.goal-card{padding:12px;border:1px solid var(--line);border-radius:12px}.goal-card h3{font-size:14px;margin:0 0 5px}.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.color-input{display:flex;gap:10px;align-items:center}.color-input input{width:50px;height:40px;padding:3px}.hidden{display:none!important}.footer{font-size:11px;color:var(--muted);margin-top:10px}
+
+/* Planner Studio visual editor */
+body.designing .panel,body.designing .stat{outline:2px dashed color-mix(in srgb,var(--accent) 55%,transparent);cursor:grab;position:relative}
+body.designing .panel:hover,body.designing .stat:hover{outline-style:solid}
+body.designing .designer-selected{outline:3px solid var(--accent)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)!important}
+body.designing [data-custom-card]{cursor:grab}
+.designer{position:fixed;z-index:1000;right:16px;top:16px;bottom:16px;width:min(370px,calc(100vw - 32px));overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 70px #0003;padding:17px;display:grid;align-content:start;gap:13px}
+.designer-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.designer-actions{display:flex;gap:7px;flex-wrap:wrap}.designer-section{display:grid;gap:9px;border-top:1px solid var(--line);padding-top:13px}.designer-section label{display:grid;gap:5px;font-size:12px;color:var(--muted)}.designer-section input[type=color]{width:52px;height:38px;padding:3px}.designer-section input[type=range]{padding:0}.designer-section .settings-grid{gap:8px}.designer-section .actions{margin-top:3px}.custom-card{min-height:100px}.custom-card textarea{min-height:70px}.custom-card h2{margin-bottom:8px}
+
+@media(max-width:950px){.app{grid-template-columns:1fr;padding:12px}.sidebar{height:auto;position:static}.nav{grid-template-columns:repeat(4,1fr)}.side-bottom{margin-top:0}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.span2{grid-column:auto}.topbar{align-items:flex-start;flex-direction:column}.nav{grid-template-columns:repeat(2,1fr)}.settings-grid{grid-template-columns:1fr}.calday{min-height:48px;padding:5px}.panel{padding:14px}}
+
+/* Premium glass studio layer */
+:root{--small-text:#89869d;--glass-alpha:68%;--glass-blur:22px;--glass-edge:55%;--glass-shadow:0 18px 55px #21183b24}
+[data-theme="dark"]{--small-text:#c0bbd5;--glass-shadow:0 20px 65px #0006}
+body{background-image:radial-gradient(ellipse at 12% 5%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 34%),radial-gradient(ellipse at 90% 80%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 36%)}
+.panel,.stat,.sidebar,.topbar,.designer,.goal-card{background:color-mix(in srgb,var(--panel) var(--glass-alpha),transparent)!important;backdrop-filter:blur(var(--glass-blur)) saturate(155%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(155%);border:1px solid color-mix(in srgb,#fff var(--glass-edge),var(--line))!important;box-shadow:var(--glass-shadow);transition:background .25s ease,border-color .25s ease,box-shadow .25s ease,transform .2s ease}
+.panel,.stat{position:relative;overflow:hidden}
+.panel:before,.stat:before,.sidebar:before,.topbar:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,#fff 85%,transparent),transparent);pointer-events:none}
+.panel:hover,.stat:hover{box-shadow:0 22px 60px color-mix(in srgb,var(--accent) 14%,transparent),var(--glass-shadow);transform:translateY(-2px)}
+.small,.muted,.sub,.footer,.stat span,.designer .small{color:var(--small-text)!important}
+input,textarea,select{background:color-mix(in srgb,var(--panel) 72%,transparent)}
+.btn,.icon-btn{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.btn:hover,.icon-btn:hover{transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 22%,transparent)}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div><div class="brand">my<b>2027</b> ✦</div><div class="small">Plan gently. Make it happen.</div></div>
+ <nav class="nav">
+  <button class="active" data-page="home">⌂ &nbsp; Overview</button>
+  <button data-page="daily">☀ &nbsp; Daily planner</button>
+  <button data-page="calendar">▦ &nbsp; Calendar</button>
+  <button data-page="tasks">✓ &nbsp; Tasks & exams</button>
+  <button data-page="habits">✿ &nbsp; Habits</button>
+  <button data-page="focus">◷ &nbsp; Focus timer</button>
+  <button data-page="goals">⚑ &nbsp; Goals</button>
+  <button data-page="settings">⚙ &nbsp; Customize</button>
+ </nav>
+ <div class="side-bottom">
+  <div class="small">2027 YEAR PROGRESS</div><div class="progress"><div id="yearBar"></div></div><div class="small" id="yearPercent">A fresh year awaits.</div>
+  <button class="btn soft" id="export">↓ Export backup</button>
+  <label class="btn outline" style="text-align:center">↑ Import backup<input id="import" type="file" accept=".json" hidden></label>
+ </div>
+</aside>
+<main>
+<header class="topbar"><div><h1 id="pageTitle">Your 2027 overview</h1><div class="sub" id="pageSub">A clear mind starts with a little plan.</div></div><div class="actions"><button class="icon-btn" id="themeToggle" title="Toggle light/dark mode">☾</button><button class="btn soft" id="designToggle">✦ Design mode</button><button class="btn soft" id="jumpToday">Today</button><button class="btn" id="install" hidden>Install app</button></div></header>
+
+<section id="homePage">
+ <div class="stats">
+  <div class="stat"><strong id="statTasks">0</strong><span>Tasks for today</span></div>
+  <div class="stat"><strong id="statDone">0</strong><span>Completed today</span></div>
+  <div class="stat"><strong id="statWater">0/8</strong><span>Glasses of water</span></div>
+  <div class="stat"><strong id="statHabits">0%</strong><span>Today's habits</span></div>
+ </div>
+ <div class="grid">
+  <section class="panel span2"><div class="datebar"><div><h2>Welcome to your planner ✨</h2><div class="small" id="welcomeDate"></div></div><button class="btn soft" onclick="go('daily')">Plan my day →</button></div><div class="small">Your year, one day at a time. Use the sections to organize study, routines, goals and everything in between.</div></section>
+  <section class="panel"><h2>📌 Today's priorities</h2><div id="homeTasks" class="list"></div></section>
+  <section class="panel"><h2>💧 Water check-in</h2><div class="row" style="justify-content:space-between"><span class="small">Daily hydration goal</span><b id="homeWaterText">0 / 8</b></div><div class="glasses" id="homeGlasses"></div><div class="progress"><div id="homeWaterBar"></div></div></section>
+  <section class="panel"><h2>🎯 Goals in progress</h2><div id="homeGoals" class="list"></div></section>
+  <section class="panel"><h2>🗓 Upcoming exams & deadlines</h2><div id="homeExams" class="list"></div></section>
+ </div>
+</section>
+
+<section id="dailyPage" class="hidden">
+ <div class="panel" style="margin-bottom:16px"><div class="datebar"><button class="btn outline" id="prevDay">←</button><b id="dailyDate"></b><button class="btn outline" id="nextDay">→</button></div><input id="dateInput" type="date" min="2027-01-01" max="2027-12-31" style="max-width:220px"></div>
+ <div class="grid">
+  <section class="panel" id="notesBox"><h2>📝 Daily notes</h2><textarea id="notes" placeholder="Write your thoughts, reminders, ideas..."></textarea><div class="footer">Autosaved on this device.</div></section>
+  <section class="panel" id="waterBox"><h2>💧 Water tracker</h2><div class="row" style="justify-content:space-between"><span class="small">Your daily goal</span><b id="waterLabel"></b></div><div class="glasses" id="dailyGlasses"></div><div class="progress"><div id="waterBar"></div></div><div class="actions" style="margin-top:12px"><button class="btn soft" id="waterDown">− Remove</button><button class="btn" id="waterUp">+ Add glass</button></div></section>
+  <section class="panel" id="studyBox"><h2>📚 Study sessions</h2><form class="formrow" id="studyForm"><input id="studyName" placeholder="Subject / chapter" required><input id="studyTime" type="time" required style="max-width:125px"><button class="btn">Add</button></form><div id="studyList" class="list"></div></section>
+  <section class="panel" id="todoBox"><h2>☑️ Daily to-do</h2><form class="formrow" id="todoForm"><input id="todoName" placeholder="What needs to get done?" required><button class="btn">Add</button></form><div id="todoList" class="list"></div></section>
+ </div>
+</section>
+
+<section id="calendarPage" class="hidden"><div class="panel"><div class="datebar"><button class="btn outline" id="prevMonth">←</button><b id="monthTitle"></b><button class="btn outline" id="nextMonth">→</button></div><div class="calendar" id="calendar"></div><p class="footer">Select a date to open its daily planner. Dots show days with saved activity.</p></div></section>
+
+<section id="tasksPage" class="hidden">
+ <div class="grid">
+  <section class="panel"><h2>✓ Task manager</h2><form id="taskForm" class="formrow"><input id="taskName" placeholder="Add a task..." required><button class="btn">Add</button></form><div class="row" style="margin-bottom:12px"><select id="taskFilter"><option value="all">All tasks</option><option value="open">Active</option><option value="done">Completed</option></select></div><div id="allTasks" class="list"></div></section>
+  <section class="panel"><h2>🎓 Exams & deadlines</h2><form id="examForm" class="formrow"><input id="examName" placeholder="Exam / deadline name" required><input id="examDate" type="date" min="2027-01-01" max="2027-12-31" required style="max-width:145px"><button class="btn">Add</button></form><div id="examList" class="list"></div></section>
+ </div>
+</section>
+
+<section id="habitsPage" class="hidden">
+ <div class="grid"><section class="panel"><h2>✿ Habit tracker</h2><form id="habitForm" class="formrow"><input id="habitName" placeholder="New habit (e.g. Read 10 pages)" required><button class="btn">Add</button></form><div id="habitList" class="list"></div><p class="footer">Tap a day to mark the habit complete. Your streak is calculated from recorded days.</p></section><section class="panel"><h2>🌱 Habit tip</h2><p class="muted">Start small and make it repeatable. A 10-minute habit you actually do is more useful than a perfect routine you can't maintain.</p><div class="tag">Consistency over perfection</div></section></div>
+</section>
+
+<section id="focusPage" class="hidden">
+ <div class="grid"><section class="panel"><h2>◷ Focus timer</h2><div class="row"><select id="focusMode"><option value="25">Focus · 25 minutes</option><option value="50">Deep focus · 50 minutes</option><option value="15">Short break · 15 minutes</option><option value="5">Quick break · 5 minutes</option></select></div><div class="timer" id="timer">25:00</div><div class="actions timer-controls"><button class="btn" id="timerStart">Start</button><button class="btn soft" id="timerPause">Pause</button><button class="btn outline" id="timerReset">Reset</button></div><div class="footer" style="text-align:center">Stay with one task. Take breaks. Repeat.</div></section><section class="panel"><h2>📖 Focus session log</h2><div class="stat"><strong id="focusCount">0</strong><span>Completed focus sessions</span></div><p class="small">Every completed timer is counted here. Try 2–4 focused sessions with proper breaks.</p></section></div>
+</section>
+
+<section id="goalsPage" class="hidden">
+ <div class="grid"><section class="panel"><h2>🎯 Goals & intentions</h2><form id="goalForm" class="formrow"><input id="goalName" placeholder="Add a goal for 2027..." required><button class="btn">Add</button></form><div id="goalList" class="list"></div></section><section class="panel"><h2>🌟 Yearly intention</h2><textarea id="intention" placeholder="What do you want 2027 to feel like?"></textarea><div class="footer">Your intention saves automatically.</div></section></div>
+</section>
+
+<section id="settingsPage" class="hidden">
+ <div class="grid">
+  <section class="panel span2"><h2>🎨 Appearance</h2><div class="settings-grid">
+   <label>Theme mode<select id="themeMode"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+   <label>Accent color<div class="color-input"><input type="color" id="accent"><span class="small">Buttons & highlights</span></div></label>
+   <label>Background color<div class="color-input"><input type="color" id="bg"><span class="small">Page background</span></div></label>
+   <label>Card color<div class="color-input"><input type="color" id="panel"><span class="small">Planner cards</span></div></label>
+   <label>Text color<div class="color-input"><input type="color" id="text"><span class="small">Main text</span></div></label>
+   <label>Planner name<input id="plannerName" placeholder="My 2027 planner"></label>
+   <label>Daily water goal (glasses)<input type="number" min="1" max="30" id="waterGoal"></label>
+  </div></section>
+  <section class="panel"><h2>🧩 Show / hide daily widgets</h2><div id="widgetSettings"></div><p class="footer">You can bring hidden sections back any time.</p></section>
+  <section class="panel"><h2>🧹 Manage your data</h2><div class="actions"><button class="btn soft" id="resetTheme">Reset appearance</button><button class="btn outline" id="clearDate">Clear selected day</button><button class="btn danger" id="clearData">Delete all planner data</button></div><p class="footer">Export a backup before clearing data. Information is stored locally in this browser.</p></section>
+ </div>
+</section>
+</main></div>
+<div id="designer" class="designer hidden">
+ <div class="designer-head"><div><b>✦ Planner Studio</b><div class="small">Select a card, edit text, drag to move, or add a new block.</div></div><button class="icon-btn" id="closeDesigner">×</button></div>
+ <div class="designer-actions"><button class="btn" id="addTextCard">＋ Add text card</button><button class="btn soft" id="addChecklistCard">＋ Add checklist</button></div>
+ <div class="designer-section"><b>Selected element</b><div id="selectedLabel" class="small">Click a card or text while Design mode is on.</div>
+  <label>Text / title<input id="editText" placeholder="Select a text element first"></label>
+  <label>Text color<div class="color-input"><input type="color" id="elementTextColor"></div></label>
+  <label>Card background<div class="color-input"><input type="color" id="elementBgColor"></div></label>
+  <label>Corner shape<select id="elementShape"><option value="18px">Rounded</option><option value="6px">Soft square</option><option value="0px">Square</option><option value="28px">Extra round</option><option value="999px">Pill</option></select></label>
+  <label>Card size<select id="elementSize"><option value="normal">Normal</option><option value="wide">Full width</option><option value="compact">Compact</option></select></label>
+  <div class="actions"><button class="btn soft" id="applyElement">Apply changes</button><button class="btn outline" id="resetElement">Reset selected</button></div>
+ </div>
+ <div class="designer-section"><b>Whole planner style</b>
+  <label>Font<select id="globalFont"><option value="Inter,Segoe UI,Arial,sans-serif">Modern</option><option value="Georgia,serif">Elegant serif</option><option value="'Trebuchet MS',sans-serif">Friendly</option><option value="'Courier New',monospace">Minimal mono</option></select></label>
+  <label>Card roundness<input id="globalRadius" type="range" min="0" max="36" value="20"></label>
+  <label>Card spacing<input id="globalGap" type="range" min="6" max="32" value="16"></label>
+  <label>Button shape<select id="buttonShape"><option value="10px">Rounded</option><option value="3px">Square</option><option value="22px">Very round</option><option value="999px">Pill</option></select></label>
+  <div class="actions"><button class="btn soft" id="applyGlobal">Apply to planner</button><button class="btn outline" id="resetLayout">Reset layout</button></div>
+ </div>
+ <div class="designer-section"><b>Quick colors</b><div class="settings-grid"><label>Accent<input type="color" id="studioAccent"></label><label>Background<input type="color" id="studioBg"></label><label>Cards<input type="color" id="studioPanel"></label><label>Main text<input type="color" id="studioText"></label><label>Small text<input type="color" id="studioSmallText"></label></div>
+  <div class="settings-grid">
+   <label>Glass transparency <span class="small" id="glassAlphaLabel">68%</span><input type="range" id="glassAlpha" min="20" max="95" value="68"></label>
+   <label>Glass blur <span class="small" id="glassBlurLabel">22px</span><input type="range" id="glassBlur" min="0" max="36" value="22"></label>
+   <label>Glass edge <span class="small" id="glassEdgeLabel">55%</span><input type="range" id="glassEdge" min="0" max="100" value="55"></label>
+   <label>Shadow <span class="small" id="glassShadowLabel">Medium</span><input type="range" id="glassShadow" min="0" max="100" value="55"></label>
+  </div>
+  <button class="btn soft" id="applyStudioColors">Apply premium look</button></div>
+ <div class="small">Your design changes are saved automatically on this device. Drag cards by their top edge while Design mode is on.</div>
+</div>
+<script>
+const $=s=>document.querySelector(s), STORE='planner2027_plus';
+const defaults={days:{},tasks:[],exams:[],habits:[],goals:[],intention:'',theme:'light',colors:{accent:'#7567d9',bg:'#f5f4fb',panel:'#ffffff',text:'#29263d'},goal:8,name:'my2027 planner',widgets:{notes:true,water:true,study:true,todo:true},focusCount:0,designer:{styles:{},texts:{},custom:[],global:{font:'Inter,Segoe UI,Arial,sans-serif',radius:20,gap:16,buttonRadius:'10px',smallText:'#89869d',glassAlpha:68,glassBlur:22,glassEdge:55,glassShadow:55}}};
+let S=read(),designMode=false,selectedElement=null,draggedCard=null,selected='2027-01-01',month=0,timerSeconds=1500,timerId=null,installPrompt=null;
+function read(){try{return Object.assign({},defaults,JSON.parse(localStorage.getItem(STORE)||'{}'))}catch{return structuredClone(defaults)}}
+function save(){localStorage.setItem(STORE,JSON.stringify(S))}
+function key(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function date(s){return new Date(s+'T12:00:00')}
+function todayKey(){let d=new Date();if(d.getFullYear()!==2027)return '2027-01-01';return key(d)}
+function fmt(s){return date(s).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}
+function day(){return S.days[selected]||(S.days[selected]={notes:'',water:0,study:[],todos:[]})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function applyTheme(){document.documentElement.dataset.theme=S.theme;for(let k in S.colors)document.documentElement.style.setProperty('--'+k,S.colors[k]);$('#themeToggle').textContent=S.theme==='dark'?'☀':'☾';$('#themeMode').value=S.theme;$('#accent').value=S.colors.accent;$('#bg').value=S.colors.bg;$('#panel').value=S.colors.panel;$('#text').value=S.colors.text;['accent','bg','panel','text'].forEach(k=>{let el=$('#studio'+k[0].toUpperCase()+k.slice(1));if(el)el.value=S.colors[k]});$('#waterGoal').value=S.goal;$('#plannerName').value=S.name;$('.brand').innerHTML=esc(S.name).replace(/2027/i,'<b>2027</b>')+' ✦';document.title=S.name}
+function show(p){document.querySelectorAll('main section[id$="Page"]').forEach(x=>x.classList.add('hidden'));$('#'+p+'Page').classList.remove('hidden');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let titles={home:'Your 2027 overview',daily:'Daily planner',calendar:'Your 2027 calendar',tasks:'Tasks & exams',habits:'Habit tracker',focus:'Focus time',goals:'Goals & intentions',settings:'Customize your planner'};$('#pageTitle').textContent=titles[p];$('#pageSub').textContent=p==='home'?'A clear mind starts with a little plan.': 'Make space for what matters.';if(p==='calendar')drawCalendar();if(p==='tasks')drawTasks();if(p==='habits')drawHabits();if(p==='goals')drawGoals();if(p==='home')drawHome();if(designMode){prepareDesignTargets();applyDesigner()}}
+function go(p){show(p)}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>show(b.dataset.page));
+function dailyRender(){let d=day();$('#dailyDate').textContent=fmt(selected);$('#dateInput').value=selected;$('#notes').value=d.notes||'';$('#waterLabel').textContent=`${d.water||0} / ${S.goal}`;$('#waterBar').style.width=Math.min(100,(d.water||0)/S.goal*100)+'%';$('#dailyGlasses').innerHTML=Array.from({length:Math.min(20,S.goal)},(_,i)=>`<button class="glass ${i<(d.water||0)?'fill':''}" data-water="${i}">⌄</button>`).join('');$('#studyList').innerHTML=d.study.length?d.study.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(x=>`<div class="item"><span class="name">${esc(x.name)}</span><span class="small">${x.time}</span><button class="del" data-rmstudy="${x.id}">×</button></div>`).join(''):'<div class="empty">No study sessions yet.</div>';$('#todoList').innerHTML=d.todos.length?d.todos.map(x=>`<div class="item ${x.done?'done':''}"><input type="checkbox" data-daytodo="${x.id}" ${x.done?'checked':''}><span class="name">${esc(x.name)}</span><button class="del" data-rmtodo="${x.id}">×</button></div>`).join(''):'<div class="empty">Your daily list is clear.</div>';for(let [k,on] of Object.entries(S.widgets)){let map={notes:'notesBox',water:'waterBox',study:'studyBox',todo:'todoBox'};let el=document.getElementById(map[k]);if(el)el.classList.toggle('hidden',!on)}}
+function drawCalendar(){let first=new Date(2027,month,1),n=new Date(2027,month+1,0).getDate();$('#monthTitle').textContent=first.toLocaleDateString('en-US',{month:'long',year:'numeric'});let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="weekday">${x}</div>`).join('');for(let i=0;i<first.getDay();i++)h+='<div></div>';for(let i=1;i<=n;i++){let k=key(new Date(2027,month,i)),d=S.days[k],active=d&&(d.notes||d.todos?.length||d.study?.length);h+=`<button class="calday ${k===selected?'selected':''}" data-caldate="${k}">${i}${active?'<i class="dot"></i>':''}</button>`}$('#calendar').innerHTML=h}
+function drawTasks(){let f=$('#taskFilter').value;let arr=S.tasks.filter(x=>f==='all'||(f==='open'&&!x.done)||(f==='done'&&x.done));$('#allTasks').innerHTML=arr.length?arr.map(x=>`<div class="item ${x.done?'done':''}"><input type="checkbox" data-task="${x.id}" ${x.done?'checked':''}><span class="name">${esc(x.name)}</span><button class="del" data-rmtask="${x.id}">×</button></div>`).join(''):'<div class="empty">No tasks in this view.</div>';$('#examList').innerHTML=S.exams.length?S.exams.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>{let diff=Math.ceil((date(x.date)-date(todayKey()))/86400000);return `<div class="item"><span class="name"><b>${esc(x.name)}</b><div class="small">${x.date} · ${diff<0?'Passed':diff===0?'Today':diff+' days left'}</div></span><button class="del" data-rmexam="${x.id}">×</button></div>`}).join(''):'<div class="empty">No exams or deadlines added.</div>'}
+function drawHabits(){let names=S.habits;$('#habitList').innerHTML=names.length?names.map(h=>{let count=Object.values(h.done||{}).filter(Boolean).length;let cells='';for(let i=1;i<=31;i++){let d=`2027-${String(month+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`;let valid=i<=new Date(2027,month+1,0).getDate();cells+=`<button class="habit-cell ${h.done?.[d]?'on':''}" ${valid?'data-habitday="'+h.id+'|'+d+'"':'disabled'}>${i}</button>`}return `<div class="goal-card"><div class="row" style="justify-content:space-between"><b>${esc(h.name)}</b><span class="tag">${count} days</span><button class="del" data-rmhabit="${h.id}">×</button></div><div class="small" style="margin:8px 0">Tap a date to check it off · ${new Date(2027,month,1).toLocaleDateString('en-US',{month:'long'})}</div><div class="habit-grid">${cells}</div></div>`}).join(''):'<div class="empty">Add a habit to start building your routine.</div>'}
+function drawGoals(){$('#goalList').innerHTML=S.goals.length?S.goals.map(g=>`<div class="goal-card"><div class="row"><span class="name"><b>${esc(g.name)}</b></span><span class="tag">${g.progress}%</span><button class="del" data-rmgoal="${g.id}">×</button></div><input type="range" min="0" max="100" value="${g.progress}" data-goalrange="${g.id}"><div class="progress"><div style="width:${g.progress}%"></div></div></div>`).join(''):'<div class="empty">Add a goal you want to work toward.</div>';$('#intention').value=S.intention||''}
+function drawHome(){let d=S.days[todayKey()]||{todos:[],water:0};let total=d.todos?.length||0,done=d.todos?.filter(x=>x.done).length||0,habitTotal=S.habits.length,habitDone=S.habits.filter(h=>h.done?.[todayKey()]).length;$('#welcomeDate').textContent=fmt(todayKey());$('#statTasks').textContent=total;$('#statDone').textContent=done;$('#statWater').textContent=`${d.water||0}/${S.goal}`;$('#statHabits').textContent=(habitTotal?Math.round(habitDone/habitTotal*100):0)+'%';$('#homeTasks').innerHTML=total?d.todos.slice(0,5).map(x=>`<div class="item ${x.done?'done':''}"><span class="name">${esc(x.name)}</span><span class="tag">${x.done?'Done':'To do'}</span></div>`).join(''):'<div class="empty">No priorities yet.</div>';$('#homeWaterText').textContent=`${d.water||0} / ${S.goal}`;$('#homeWaterBar').style.width=Math.min(100,(d.water||0)/S.goal*100)+'%';$('#homeGlasses').innerHTML=Array.from({length:Math.min(S.goal,12)},(_,i)=>`<button class="glass ${i<(d.water||0)?'fill':''}" data-homewater="${i}">⌄</button>`).join('');$('#homeGoals').innerHTML=S.goals.length?S.goals.slice(0,4).map(g=>`<div><div class="row" style="justify-content:space-between"><span>${esc(g.name)}</span><span class="small">${g.progress}%</span></div><div class="progress"><div style="width:${g.progress}%"></div></div></div>`).join(''):'<div class="empty">No goals yet.</div>';let upcoming=S.exams.filter(x=>x.date>=todayKey()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);$('#homeExams').innerHTML=upcoming.length?upcoming.map(x=>`<div class="item"><span class="name">${esc(x.name)}</span><span class="tag">${Math.ceil((date(x.date)-date(todayKey()))/86400000)}d</span></div>`).join(''):'<div class="empty">No upcoming deadlines.</div>'}
+function render(){applyTheme();dailyRender();drawHome();drawTasks();drawHabits();drawGoals();$('#focusCount').textContent=S.focusCount;$('#yearBar').style.width=(new Date()<new Date(2027,0,1)?0:new Date()>new Date(2027,11,31)?100:((new Date()-new Date(2027,0,1))/(new Date(2028,0,1)-new Date(2027,0,1))*100))+'%';$('#yearPercent').textContent='Make this year count.';$('#widgetSettings').innerHTML=Object.entries(S.widgets).map(([k,v])=>`<div class="item"><span class="name">${({notes:'Daily notes',water:'Water tracker',study:'Study sessions',todo:'Daily to-do'})[k]}</span><input type="checkbox" data-widget="${k}" ${v?'checked':''}></div>`).join('');save()}
+function ensureDesigner(){S.designer=S.designer||{styles:{},texts:{},custom:[],global:{font:'Inter,Segoe UI,Arial,sans-serif',radius:20,gap:16,buttonRadius:'10px',smallText:'#89869d',glassAlpha:68,glassBlur:22,glassEdge:55,glassShadow:55}};S.designer.styles||={};S.designer.texts||={};S.designer.custom||=[];S.designer.global||={font:'Inter,Segoe UI,Arial,sans-serif',radius:20,gap:16,buttonRadius:'10px',smallText:'#89869d',glassAlpha:68,glassBlur:22,glassEdge:55,glassShadow:55};}
+function applyDesigner(){ensureDesigner();let root=document.documentElement,g=S.designer.global;document.body.style.fontFamily=g.font||'';document.querySelectorAll('.panel,.sidebar,.topbar').forEach(x=>x.style.borderRadius=(g.radius??20)+'px');document.querySelectorAll('.grid').forEach(x=>x.style.gap=(g.gap??16)+'px');document.querySelectorAll('.btn,.icon-btn').forEach(x=>x.style.borderRadius=g.buttonRadius||'');document.querySelectorAll('[data-design-id]').forEach(el=>{let st=S.designer.styles[el.dataset.designId]||{};el.style.backgroundColor=st.bg||'';el.style.color=st.color||'';el.style.borderRadius=st.radius||'';el.style.gridColumn=st.size==='wide'?'1/-1':'';if(st.size==='compact'){el.style.padding='10px'}else if(!st.size){el.style.padding=''}});document.querySelectorAll('[data-edit-id]').forEach(el=>{let t=S.designer.texts[el.dataset.editId];if(t!==undefined)el.textContent=t});
+root.style.setProperty('--small-text',g.smallText||'#89869d');
+root.style.setProperty('--glass-alpha',(g.glassAlpha??68)+'%');
+root.style.setProperty('--glass-blur',(g.glassBlur??22)+'px');
+root.style.setProperty('--glass-edge',(g.glassEdge??55)+'%');
+let sh=g.glassShadow??55;root.style.setProperty('--glass-shadow',`0 ${10+sh/3}px ${20+sh/1.2}px #21183b${Math.round(8+sh*.42).toString(16).padStart(2,'0')}`);
+['glassAlpha','glassBlur','glassEdge','glassShadow'].forEach(k=>{let el=$('#'+k);if(el)el.value=g[k]??({glassAlpha:68,glassBlur:22,glassEdge:55,glassShadow:55}[k])});
+$('#studioSmallText').value=g.smallText||'#89869d';
+$('#glassAlphaLabel').textContent=(g.glassAlpha??68)+'%';$('#glassBlurLabel').textContent=(g.glassBlur??22)+'px';$('#glassEdgeLabel').textContent=(g.glassEdge??55)+'%';$('#glassShadowLabel').textContent=sh<25?'Soft':sh<70?'Medium':'Strong';
+renderCustomCards();}
+function prepareDesignTargets(){document.querySelectorAll('main .panel,main .stat').forEach((el,i)=>{if(!el.dataset.designId)el.dataset.designId='design-'+i;el.draggable=designMode});document.querySelectorAll('main h1,main h2,main h3,main .sub,main .small').forEach((el,i)=>{if(!el.dataset.editId)el.dataset.editId='text-'+i});}
+function renderCustomCards(){document.querySelectorAll('[data-custom-card]').forEach(x=>x.remove());ensureDesigner();S.designer.custom.filter(x=>x.page===(document.querySelector('main section:not(.hidden)')?.id||'homePage').replace('Page','')).forEach(c=>{let target=document.querySelector('main section:not(.hidden) .grid')||document.querySelector('main section:not(.hidden)');if(!target)return;let el=document.createElement('section');el.className='panel custom-card';el.dataset.customCard=c.id;el.dataset.designId='custom-'+c.id;el.draggable=designMode;el.innerHTML=`<h2></h2><p class="small"></p>${c.kind==='check' ? '<form class="formrow"><input placeholder="New item"><button class="btn">Add</button></form><div class="list"></div>':''}`;el.querySelector('h2').textContent=c.title||'New card';el.querySelector('p').textContent=c.body||'Double-click this text to edit it.';if(c.kind==='check'){let list=el.querySelector('.list');(c.items||[]).forEach(v=>{let row=document.createElement('div');row.className='item';row.textContent='☐ '+v;list.append(row)});el.querySelector('form').onsubmit=e=>{e.preventDefault();let v=e.target.querySelector('input').value.trim();if(v){c.items=c.items||[];c.items.push(v);save();renderCustomCards()}}}target.append(el)});}
+function setDesignMode(on){designMode=on;document.body.classList.toggle('designing',on);$('#designer').classList.toggle('hidden',!on);$('#designToggle').textContent=on?'✓ Finish designing':'✦ Design mode';prepareDesignTargets();applyDesigner();}
+function selectDesignElement(el){selectedElement=el;document.querySelectorAll('.designer-selected').forEach(x=>x.classList.remove('designer-selected'));el.classList.add('designer-selected');let id=el.dataset.designId||el.dataset.editId;$('#selectedLabel').textContent=el.classList.contains('panel')?'Card selected': 'Text selected';$('#editText').value=el.dataset.editId?(S.designer.texts[el.dataset.editId]??el.textContent.trim()):'';let st=S.designer.styles[id]||{};$('#elementTextColor').value=st.color||'#29263d';$('#elementBgColor').value=st.bg||'#ffffff';$('#elementShape').value=st.radius||'18px';$('#elementSize').value=st.size||'normal';}
+$('#designToggle').onclick=()=>setDesignMode(!designMode);$('#closeDesigner').onclick=()=>setDesignMode(false);
+document.addEventListener('click',e=>{if(!designMode)return;let custom=e.target.closest('[data-custom-card]');let card=e.target.closest('main .panel,main .stat');let txt=e.target.closest('main h1,main h2,main h3,main .sub,main .small');if(custom)card=custom;if(card){e.preventDefault();e.stopPropagation();selectDesignElement(card)}else if(txt){e.preventDefault();e.stopPropagation();selectDesignElement(txt)}},true);
+$('#applyElement').onclick=()=>{if(!selectedElement)return;ensureDesigner();let id=selectedElement.dataset.designId||selectedElement.dataset.editId;S.designer.styles[id]={color:$('#elementTextColor').value,bg:$('#elementBgColor').value,radius:$('#elementShape').value,size:$('#elementSize').value};if(selectedElement.dataset.editId){S.designer.texts[selectedElement.dataset.editId]=$('#editText').value;selectedElement.textContent=$('#editText').value}applyDesigner();save();if(selectedElement)selectDesignElement(document.querySelector(`[data-design-id="${id}"],[data-edit-id="${id}"]`)||selectedElement)};
+$('#resetElement').onclick=()=>{if(!selectedElement)return;let id=selectedElement.dataset.designId||selectedElement.dataset.editId;delete S.designer.styles[id];delete S.designer.texts[id];applyDesigner();save();selectedElement.classList.remove('designer-selected');selectedElement=null;$('#selectedLabel').textContent='Selection reset.'};
+$('#applyGlobal').onclick=()=>{ensureDesigner();S.designer.global={font:$('#globalFont').value,radius:+$('#globalRadius').value,gap:+$('#globalGap').value,buttonRadius:$('#buttonShape').value};applyDesigner();save()};
+$('#resetLayout').onclick=()=>{ensureDesigner();S.designer.global={font:'Inter,Segoe UI,Arial,sans-serif',radius:20,gap:16,buttonRadius:'10px',smallText:'#89869d',glassAlpha:68,glassBlur:22,glassEdge:55,glassShadow:55};S.designer.styles={};applyDesigner();save()};
+$('#studioAccent').oninput=e=>S.colors.accent=e.target.value;$('#studioBg').oninput=e=>S.colors.bg=e.target.value;$('#studioPanel').oninput=e=>S.colors.panel=e.target.value;$('#studioText').oninput=e=>S.colors.text=e.target.value;
+$('#studioSmallText').oninput=e=>{ensureDesigner();S.designer.global.smallText=e.target.value;applyDesigner();save()};
+['glassAlpha','glassBlur','glassEdge','glassShadow'].forEach(k=>$('#'+k).oninput=e=>{ensureDesigner();S.designer.global[k]=Number(e.target.value);applyDesigner();save()});
+$('#applyStudioColors').onclick=()=>{applyTheme();ensureDesigner();S.designer.global.smallText=$('#studioSmallText').value;applyDesigner();save()};
+function addCustom(kind){ensureDesigner();let title=prompt('Card title?','My new section');if(title===null)return;let body=prompt('What should it say?','Write anything you want here.')||'';S.designer.custom.push({id:crypto.randomUUID(),page:(document.querySelector('main section:not(.hidden)')?.id||'homePage').replace('Page',''),kind,title,body,items:[]});renderCustomCards();prepareDesignTargets();applyDesigner();save()}
+$('#addTextCard').onclick=()=>addCustom('text');$('#addChecklistCard').onclick=()=>addCustom('check');
+document.addEventListener('dragstart',e=>{if(!designMode)return;let c=e.target.closest('main .panel,main .stat');if(c){draggedCard=c;c.draggable=true;e.dataTransfer.effectAllowed='move'}},true);document.addEventListener('dragover',e=>{if(designMode&&draggedCard){e.preventDefault();let target=e.target.closest('main .panel,main .stat');if(target&&target!==draggedCard&&target.parentElement===draggedCard.parentElement){let r=target.getBoundingClientRect();target.parentElement.insertBefore(draggedCard,e.clientY<r.top+r.height/2?target:target.nextSibling)}}});document.addEventListener('dragend',()=>{if(draggedCard){draggedCard.draggable=false;draggedCard=null;save()}});
+const originalRender=render;render=function(){originalRender();prepareDesignTargets();applyDesigner()};
+$('#notes').oninput=e=>{day().notes=e.target.value;save()};
+$('#waterUp').onclick=()=>{day().water=Math.min(30,(day().water||0)+1);render()};$('#waterDown').onclick=()=>{day().water=Math.max(0,(day().water||0)-1);render()};
+$('#dailyGlasses').onclick=e=>{let b=e.target.closest('[data-water]');if(b){day().water=+b.dataset.water+1;render()}};
+$('#homeGlasses').onclick=e=>{let b=e.target.closest('[data-homewater]');if(b){let d=S.days[todayKey()]||(S.days[todayKey()]={notes:'',water:0,study:[],todos:[]});d.water=+b.dataset.homewater+1;render()}};
+$('#studyForm').onsubmit=e=>{e.preventDefault();day().study.push({id:crypto.randomUUID(),name:$('#studyName').value,time:$('#studyTime').value});e.target.reset();render()};
+$('#todoForm').onsubmit=e=>{e.preventDefault();day().todos.push({id:crypto.randomUUID(),name:$('#todoName').value,done:false});e.target.reset();render()};
+$('#taskForm').onsubmit=e=>{e.preventDefault();S.tasks.push({id:crypto.randomUUID(),name:$('#taskName').value,done:false});e.target.reset();render()};
+$('#examForm').onsubmit=e=>{e.preventDefault();S.exams.push({id:crypto.randomUUID(),name:$('#examName').value,date:$('#examDate').value});e.target.reset();render()};
+$('#habitForm').onsubmit=e=>{e.preventDefault();S.habits.push({id:crypto.randomUUID(),name:$('#habitName').value,done:{}});e.target.reset();render()};
+$('#goalForm').onsubmit=e=>{e.preventDefault();S.goals.push({id:crypto.randomUUID(),name:$('#goalName').value,progress:0});e.target.reset();render()};
+$('#intention').oninput=e=>{S.intention=e.target.value;save()};
+document.addEventListener('click',e=>{let b=e.target.closest('[data-caldate]');if(b){selected=b.dataset.caldate;show('daily');render()}let a=e.target.closest('[data-task]');if(a){let x=S.tasks.find(t=>t.id===a.dataset.task);x.done=a.checked;render()}let c=e.target.closest('[data-daytodo]');if(c){let x=day().todos.find(t=>t.id===c.dataset.daytodo);x.done=c.checked;render()}let rm=(attr,arr)=>{let el=e.target.closest('['+attr+']');if(el){S[arr]=S[arr].filter(x=>x.id!==el.getAttribute(attr));render();return true}return false};if(rm('data-rmtask','tasks')||rm('data-rmexam','exams')||rm('data-rmhabit','habits')||rm('data-rmgoal','goals'))return;let rs=e.target.closest('[data-rmstudy]');if(rs){day().study=day().study.filter(x=>x.id!==rs.dataset.rmstudy);render()}let rt=e.target.closest('[data-rmtodo]');if(rt){day().todos=day().todos.filter(x=>x.id!==rt.dataset.rmtodo);render()}let hd=e.target.closest('[data-habitday]');if(hd){let [id,d]=hd.dataset.habitday.split('|'),h=S.habits.find(x=>x.id===id);h.done[d]=!h.done[d];render()}});
+$('#taskFilter').onchange=drawTasks;
+$('#prevDay').onclick=()=>shift(-1);$('#nextDay').onclick=()=>shift(1);function shift(n){let d=date(selected);d.setDate(d.getDate()+n);if(d.getFullYear()===2027){selected=key(d);render()}}
+$('#dateInput').onchange=e=>{if(e.target.value.startsWith('2027')){selected=e.target.value;render()}};
+$('#jumpToday').onclick=()=>{selected=todayKey();show('daily');render()};
+$('#prevMonth').onclick=()=>{month=Math.max(0,month-1);drawCalendar();drawHabits()};$('#nextMonth').onclick=()=>{month=Math.min(11,month+1);drawCalendar();drawHabits()};
+$('#themeToggle').onclick=()=>{S.theme=S.theme==='dark'?'light':'dark';render()};$('#themeMode').onchange=e=>{S.theme=e.target.value;render()};
+[['accent','accent'],['bg','bg'],['panel','panel'],['text','text']].forEach(([id,k])=>$('#'+id).oninput=e=>{S.colors[k]=e.target.value;applyTheme();save()});
+$('#waterGoal').onchange=e=>{S.goal=Math.max(1,Math.min(30,+e.target.value||8));render()};$('#plannerName').onchange=e=>{S.name=e.target.value.trim()||'my2027 planner';render()};
+$('#widgetSettings').onchange=e=>{if(e.target.dataset.widget){S.widgets[e.target.dataset.widget]=e.target.checked;render()}};
+$('#resetTheme').onclick=()=>{S.theme='light';S.colors={...defaults.colors};S.name=defaults.name;render()};
+$('#clearDate').onclick=()=>{if(confirm('Clear all information for this selected day?')){delete S.days[selected];render()}};
+$('#clearData').onclick=()=>{if(confirm('Delete all planner data? This cannot be undone.')){let keep={theme:S.theme,colors:S.colors,name:S.name,goal:S.goal,widgets:S.widgets};S={...structuredClone(defaults),...keep};selected='2027-01-01';render()}};
+$('#export').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.href=u;a.download='2027-planner-backup.json';a.click();URL.revokeObjectURL(u)};
+$('#import').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());S={...structuredClone(defaults),...x};render();alert('Backup imported successfully.')}catch{alert('This backup file could not be opened.')}e.target.value=''};
+$('#focusMode').onchange=()=>{timerSeconds=+$('#focusMode').value*60;showTimer()};function showTimer(){$('#timer').textContent=String(Math.floor(timerSeconds/60)).padStart(2,'0')+':'+String(timerSeconds%60).padStart(2,'0')}
+$('#timerStart').onclick=()=>{if(timerId)return;timerId=setInterval(()=>{timerSeconds--;showTimer();if(timerSeconds<=0){clearInterval(timerId);timerId=null;S.focusCount++;$('#focusCount').textContent=S.focusCount;save();alert('Session complete! Take a short break.')}},1000)};
+$('#timerPause').onclick=()=>{clearInterval(timerId);timerId=null};$('#timerReset').onclick=()=>{clearInterval(timerId);timerId=null;timerSeconds=+$('#focusMode').value*60;showTimer()};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#install').hidden=false});$('#install').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('#install').hidden=true}else alert('In Chrome, open the menu ⋮ and choose Install page as app.')};
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();show('home');dailyRender();
+</script>
+</body></html>

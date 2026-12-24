@@ -1,0 +1,9 @@
+{
+  "name": "my2027 Planner",
+  "short_name": "2027 Planner",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f4fb",
+  "theme_color": "#7567d9",
+  "description": "Your customizable planner for 2027"
+}
